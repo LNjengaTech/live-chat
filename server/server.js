@@ -9,7 +9,7 @@ const messageRoutes = require('./routes/message.routes.js');
 
 const { app, server } = require("./socket/socket");
 
-const app = express();
+//const app = express(); declared and exported from the socket.js file to use the same server for socket.io.
 
 dotenv.config();
 

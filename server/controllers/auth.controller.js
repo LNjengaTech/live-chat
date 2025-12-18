@@ -17,11 +17,11 @@ const signup = async (req, res) => {
 			return res.status(400).json({ error: "Username already exists" });
 		}
 
-		// HASH PASSWORD HERE
+		//Hashing the pass b4 saving to Db
 		const salt = await bcrypt.genSalt(10);
 		const hashedPassword = await bcrypt.hash(password, salt);
 
-		// Profile pic placeholder (using an open-source avatar API)
+		//profile pic placeholder-(uses an open-source avatar API)
 		const profilePic = `https://avatar.iran.liara.run/public/username?username=${username}`;
 
 		const newUser = new User({
@@ -32,7 +32,7 @@ const signup = async (req, res) => {
 		});
 
 		if (newUser) {
-			// Generate JWT token and set as cookie
+			//generate JWT token and set as cookie
 			generateTokenAndSetCookie(newUser._id, res);
 			await newUser.save();
 
@@ -73,6 +73,15 @@ const login = async (req, res) => {
 	}
 };
 
+const logout = (req, res) => {
+	try {
+		res.cookie("jwt", "", { maxAge: 0 });
+		res.status(200).json({ message: "Logged out successfully" });
+	} catch (error) {
+		console.log("Error in logout controller", error.message);
+		res.status(500).json({ error: "Internal Server Error" });
+	}
+};
 
 
-module.exports = { signup, login };
+module.exports = { signup, logout, login };

@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-bg: #dfe8f3;
+  --color-primary-blue: #1d72fe;
+  --radius-3xl: 1.5rem;
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    @apply transition-colors duration-300;
+  }
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
