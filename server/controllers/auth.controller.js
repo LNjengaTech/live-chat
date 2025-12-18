@@ -10,7 +10,7 @@ const signup = async (req, res) => {
 			return res.status(400).json({ error: "Passwords don't match" });
 		}
 
-		// Check if username already exists
+		//check if username already exists
 		const user = await User.findOne({ username });
 
 		if (user) {
@@ -22,7 +22,7 @@ const signup = async (req, res) => {
 		const hashedPassword = await bcrypt.hash(password, salt);
 
 		//profile pic placeholder-(uses an open-source avatar API)
-		const profilePic = `https://avatar.iran.liara.run/public/username?username=${username}`;
+		const profilePic = "/avatar.png";
 
 		const newUser = new User({
 			username,

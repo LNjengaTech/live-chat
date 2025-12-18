@@ -34,7 +34,7 @@ const sendMessage = async (req, res) => {
         //socket.io funionality to emit the message to the reciever if they are online
 		const receiverSocketId = getReceiverSocketId(receiverId);
 		if (receiverSocketId) {
-			// io.to(<socket_id>).emit() ---> used to send events to specific client
+			//io.to(<socket_id>).emit() ---> used to send events to specific client
 			io.to(receiverSocketId).emit("newMessage", newMessage);
 		}
 
@@ -52,7 +52,7 @@ const getMessages = async (req, res) => {
 
 		const conversation = await Conversation.findOne({
 			participants: { $all: [senderId, userToChatId] },
-		}).populate("messages"); // POPULATE gives us actual messages instead of just IDs
+		}).populate("messages"); // populate gives actual messages instead of just IDs
 
 		if (!conversation) return res.status(200).json([]);
 

@@ -1,5 +1,5 @@
 import SearchInput from "./SearchInput";
-import Conversations from "./Conversation"; // This will map through useGetConversations
+import Conversations from "./Conversations"; //this will map through useGetConversations
 
 const Sidebar = () => {
 	return (

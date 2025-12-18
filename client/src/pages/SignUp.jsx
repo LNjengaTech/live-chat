@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import useSignup from "../hooks/useSignup";
 
+
 const SignUp = () => {
 	const [inputs, setInputs] = useState({
 		username: "",
@@ -11,6 +12,8 @@ const SignUp = () => {
 	});
 
 	const { loading, signup } = useSignup();
+
+
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();

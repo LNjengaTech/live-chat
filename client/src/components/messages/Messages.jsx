@@ -2,9 +2,11 @@
 
 import useGetMessages from "../../hooks/useGetMessages";
 import MessageBubble from "./MessageBubble";
+import useListenMessages from "../../hooks/useListenMessages";
 
 const Messages = () => {
 	const { messages, loading } = useGetMessages();
+	useListenMessages();
 
 	return (
 		<div className='px-4 flex-1 overflow-auto py-4 space-y-4'>
