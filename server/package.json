@@ -1,14 +1,14 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
+  "description": "backend for my live chat web application which i expect to be used by both web and mobile(I will us react native for mibile) clients",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
     "server": "nodemon server.js"
   },
-  "author": "",
+  "author": "Lonnex Njenga",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
