@@ -9,6 +9,17 @@ const authRoutes = require('./routes/auth.routes.js');
 const messageRoutes = require('./routes/message.routes.js');
 const userRoutes = require('./routes/user.routes.js');
 
+const path = require('path');
+
+// Create uploads directory if it doesn't exist
+const fs = require('fs');
+const uploadsDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+    console.log('Uploads directory created at:'.green.bold, uploadsDir);
+
+}
+
 const { app, server } = require("./socket/socket");
 
 //const app = express(); declared and exported from the socket.js file to use the same server for socket.io
@@ -24,7 +35,9 @@ app.get('/', (req, res) => {
   res.send('Server is running');
 });
 
-app.use(express.json()); //to parse incoming requests with JSON payloads(req.body)
+//app.use(express.json()); //to parse incoming requests with JSON payloads(req.body)
+app.use(express.json({ limit: '10mb' })); //to parse incoming requests with JSON payloads(req.body)
+app.use(express.urlencoded({ extended: true, limit: '10mb' })); //to parse incoming requests with urlencoded payloads
 app.use(cookieParser()); //to parse cookies for authentication
 
 //routes
@@ -32,10 +45,11 @@ app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/users", userRoutes);
 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const PORT = process.env.PORT || 5000;
 
 server.listen(PORT, () => {
 	connectToMongoDB();
-	console.log(`🚀 Server Running on port ${PORT}`);
+	console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`.cyan.bold);
 });

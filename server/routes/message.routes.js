@@ -1,10 +1,23 @@
 const express = require("express");
-const { getMessages, sendMessage } = require("../controllers/message.controller.js");
+const { sendMessage, getMessages, deleteMessage } = require("../controllers/message.controller.js");
 const protectRoute = require("../middleware/protectRoute.js");
 
 const router = express.Router();
 
 router.get("/:id", protectRoute, getMessages);
 router.post("/send/:id", protectRoute, sendMessage);
+router.delete("/:id", protectRoute, deleteMessage); // NEW
 
 module.exports = router;
+
+
+// const express = require("express");
+// const { getMessages, sendMessage } = require("../controllers/message.controller.js");
+// const protectRoute = require("../middleware/protectRoute.js");
+
+// const router = express.Router();
+
+// router.get("/:id", protectRoute, getMessages);
+// router.post("/send/:id", protectRoute, sendMessage);
+
+// module.exports = router;
